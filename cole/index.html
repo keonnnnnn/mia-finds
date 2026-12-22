@@ -18,8 +18,12 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141414'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial,sans-serif' font-size='32' font-weight='700' fill='%23F2F1ED' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
 <style>
   :root{
-    --ink:#141414; --ink-soft:#5d5751; --cream:#F4F6F4; --card:#FFFFFF;
-    --line:#DFE5E0; --accent:#2E4A3B; --shadow:0 1px 2px rgba(20,20,20,.04), 0 8px 24px rgba(20,20,20,.06);
+    --ink:#141414; --ink-soft:#5d6b60; --cream:#F4F6F4; --card:#FFFFFF;
+    --line:#DFE5E0; --accent:#2E4A3B; --accent-strong:#2E4A3B;
+    --accent-soft:#E3EBE5; --disc-bg:#EAF0EB;
+    --thumb-a:#F8FAF8; --thumb-b:#E9EFE9; --muted:#7f8d83;
+    --cta:#FF9900; --cta-hover:#F5A000; --cta-ink:#141414;
+    --shadow:0 1px 2px rgba(20,20,20,.05), 0 8px 22px rgba(20,20,20,.07);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
@@ -28,43 +32,66 @@
     color:var(--ink); background:var(--cream); min-height:100vh;
     -webkit-font-smoothing:antialiased; line-height:1.45;
   }
-  .wrap{max-width:520px;margin:0 auto;padding:28px 20px calc(40px + env(safe-area-inset-bottom))}
-  header{text-align:center;padding:8px 0 22px}
-  .avatar{width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:50% 20%;
-    border:3px solid #fff;box-shadow:0 6px 18px rgba(20,20,20,.13);display:block;margin:0 auto 14px;background:#E9E2D9}
-  h1{font-size:26px;line-height:1.15;margin:0 0 4px;letter-spacing:-.4px;font-weight:750}
-  .handle{margin:0 0 12px;font-size:14px;color:var(--ink-soft);font-weight:600;letter-spacing:.2px}
-  .bio{margin:0 auto;max-width:350px;font-size:14.5px;color:var(--ink-soft);line-height:1.5}
+  .wrap{max-width:520px;margin:0 auto;padding:12px 16px calc(36px + env(safe-area-inset-bottom))}
+  header{display:flex;align-items:center;gap:12px;padding:2px 0 10px}
+  .avatar{width:52px;height:52px;flex:0 0 52px;border-radius:50%;object-fit:cover;object-position:50% 20%;
+    border:2.5px solid #fff;box-shadow:0 4px 12px rgba(20,20,20,.14);display:block;background:#E9E2D9}
+  .id{min-width:0}
+  h1{font-size:20px;line-height:1.15;margin:0 0 2px;letter-spacing:-.3px;font-weight:750}
+  h1 .handle{font-size:12.5px;font-weight:600;color:var(--ink-soft);letter-spacing:.1px;margin-left:4px;vertical-align:1px}
+  .bio{margin:0;font-size:13px;color:var(--ink-soft);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .bio b{color:var(--ink);font-weight:650}
-  .label{display:flex;align-items:center;gap:10px;margin:26px 2px 12px;
-    font-size:11.5px;font-weight:750;letter-spacing:1.3px;text-transform:uppercase;color:#8b8377}
+  .notice{margin:0 0 12px;padding:8px 8px;border-radius:11px;background:#fff;border:1px solid var(--line);
+    font-size:11.5px;line-height:1.35;color:#4d4740;text-align:center;font-weight:600;letter-spacing:-.05px;
+    box-shadow:0 1px 2px rgba(20,20,20,.03)}
+  .label{display:flex;align-items:center;gap:10px;margin:14px 2px 8px;
+    font-size:11px;font-weight:750;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted)}
   .label::after{content:"";flex:1;height:1px;background:var(--line)}
-  .card{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);
-    border-radius:18px;padding:14px;margin-bottom:11px;text-decoration:none;color:inherit;
-    box-shadow:var(--shadow);position:relative}
+  .label.second{margin-top:18px}
+  .card{display:flex;flex-direction:column;gap:7px;background:var(--card);border:1px solid var(--line);
+    border-radius:18px;padding:11px 14px 13px;margin-bottom:10px;text-decoration:none;color:inherit;
+    box-shadow:var(--shadow);position:relative;transition:transform .12s ease,border-color .12s ease}
   .card:active{transform:scale(.985)}
   @media (hover:hover){
-    .card:hover{transform:translateY(-2px);border-color:#DCD1C3}
-    .card:hover .go{background:var(--ink);color:#fff}
+    .card:hover{transform:translateY(-2px);border-color:var(--accent)}
+    .card:hover .cta{background:var(--cta-hover)}
   }
-  .thumb{flex:0 0 58px;width:58px;height:58px;border-radius:14px;display:grid;place-items:center;
-    background:linear-gradient(150deg,#F8FAF8,#E9EFE9);border:1px solid var(--line);font-size:26px;line-height:1}
-  .body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-  .title{font-size:15px;font-weight:680;letter-spacing:-.1px;line-height:1.25}
-  .sub{font-size:12.6px;color:var(--ink-soft);line-height:1.35}
-  .price{font-size:12.8px;font-weight:750;color:var(--accent);letter-spacing:.1px}
-  .chip{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.6px;vertical-align:2px;
-    padding:1px 5px;border-radius:5px;background:#E8EEE9;color:#5f6f63;margin-left:4px}
-  .go{flex:0 0 26px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
-    background:#EDF1ED;color:#8b8377;font-size:15px;font-weight:700}
-  .disclosure{margin:24px 0 0;padding:14px 16px;border-radius:14px;background:#EAF0EB;
-    border:1px solid var(--line);font-size:11.8px;line-height:1.55;color:#5d6b60;text-align:center}
-  .disclosure strong{color:#3d4a40;font-weight:700}
-  .ig{display:flex;align-items:center;justify-content:center;gap:9px;margin:22px 0 0;padding:13px;
+  .card.feat{border:2px solid var(--accent);padding:11px 13px 12px;
+    box-shadow:0 2px 4px rgba(20,20,20,.05), 0 12px 28px rgba(20,20,20,.11)}
+  .topline{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:20px}
+  .badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;
+    background:var(--accent-strong);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.7px;
+    text-transform:uppercase;line-height:1.35}
+  .cardno{font-size:10.5px;font-weight:800;letter-spacing:.8px;color:var(--muted);text-transform:uppercase}
+  .chip{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.5px;padding:2px 6px;
+    border-radius:6px;background:var(--accent-soft);color:var(--accent-strong);line-height:1.3}
+  .main{display:flex;align-items:flex-start;gap:12px;min-width:0}
+  .thumb{flex:0 0 48px;width:48px;height:48px;border-radius:13px;display:grid;place-items:center;
+    background:linear-gradient(150deg,var(--thumb-a),var(--thumb-b));border:1px solid var(--line);font-size:23px;line-height:1}
+  .feat .thumb{flex-basis:52px;width:52px;height:52px;font-size:25px;border-radius:14px}
+  .info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .title{font-size:15.5px;font-weight:700;letter-spacing:-.15px;line-height:1.25;color:var(--ink)}
+  .sub{font-size:12.5px;color:var(--ink-soft);line-height:1.38;display:block}
+  .meta{display:block;font-size:12.5px;color:var(--ink-soft);line-height:1.4}
+  .meta b{color:var(--ink);font-weight:750}
+  .buyrow{display:flex;align-items:center;gap:10px;margin-top:1px}
+  .price{flex:0 0 auto;font-size:22px;font-weight:800;letter-spacing:-.4px;line-height:1.05;color:var(--ink);
+    white-space:nowrap;font-variant-numeric:tabular-nums}
+  .price .from{display:block;font-size:10.5px;font-weight:750;letter-spacing:.4px;text-transform:uppercase;
+    color:var(--ink-soft);line-height:1.25;margin-bottom:2px;white-space:nowrap}
+  .cta{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;
+    padding:10px 12px;border-radius:12px;background:var(--cta);color:var(--cta-ink);font-size:15px;
+    font-weight:800;letter-spacing:.1px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 10px rgba(255,153,0,.28);
+    text-align:center;white-space:nowrap}
+  .cta .arr{font-size:16px;line-height:1;transform:translateY(-.5px)}
+  .ig{display:flex;align-items:center;justify-content:center;gap:9px;margin:16px 0 0;padding:13px;min-height:46px;
     background:var(--ink);color:#fff;border-radius:15px;text-decoration:none;font-size:14px;font-weight:650;
     box-shadow:0 8px 20px rgba(20,20,20,.18)}
-  footer{margin-top:18px;text-align:center;font-size:11.5px;color:#9a9288;line-height:1.6}
-  footer a{color:#8b8377;text-decoration:none;border-bottom:1px solid #DCD4C9}
+  .disclosure{margin:18px 0 0;padding:13px 16px;border-radius:14px;background:var(--disc-bg);
+    border:1px solid var(--line);font-size:11.8px;line-height:1.55;color:#6b645b;text-align:center}
+  .disclosure strong{color:#4a443d;font-weight:700}
+  footer{margin-top:16px;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.6}
+  footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
@@ -72,52 +99,75 @@
 <main class="wrap">
 
   <header>
-    <img class="avatar" src="avatar.jpg" width="92" height="92" alt="Cole">
-    <h1>Cole</h1>
-    <p class="handle">@cole.fixit</p>
-    <p class="bio"><b>Denver plumber</b> · 24/7 emergencies<br>Tools I actually use. Buy once, cry once.<br>Off the clock, I clean up okay.</p>
+    <img class="avatar" src="avatar.jpg" width="52" height="52" alt="Cole">
+    <div class="id">
+      <h1>Cole <span class="handle">@cole.fixit</span></h1>
+      <p class="bio"><b>Denver plumber</b> · 24/7 emergencies</p>
+    </div>
   </header>
 
+  <p class="notice">As an Amazon Associate I earn from qualifying purchases.</p>
+
   <div class="label">In the tool bag</div>
-  <a class="card" href="https://www.amazon.com/dp/B00275F5O2?tag=darulab-20" target="_blank" rel="noopener sponsored">
-    <span class="thumb" aria-hidden="true">💧</span>
-    <span class="body">
-      <span class="title">General Tools MMD4E Moisture Meter <span class="chip">AD</span></span>
-      <span class="sub">Pin-type meter for drywall &amp; wood — finds the leak before you paint over it (and checks firewood)</span>
-      <span class="price">$39.98 · 4.5★ (15,329 reviews) · #1 Best Seller in Moisture Meters · In Stock</span>
+  <a class="card feat" href="https://www.amazon.com/dp/B00275F5O2?tag=darulab-20" target="_blank" rel="sponsored noopener noreferrer" aria-label="General Tools MMD4E Moisture Meter — View on Amazon (affiliate link)">
+    <span class="topline"><span class="badge"><span aria-hidden="true">✨</span> Latest Reel · #1</span><span class="chip">AD</span></span>
+    <span class="main">
+      <span class="thumb" aria-hidden="true">💧</span>
+      <span class="info">
+        <span class="title">General Tools MMD4E Moisture Meter</span>
+        <span class="sub">Pin-type meter for drywall &amp; wood — finds the leak before you paint over it (and checks firewood)</span>
+      </span>
     </span>
-    <span class="go" aria-hidden="true">›</span>
-    <span class="sr">Opens on Amazon (affiliate link)</span>
+    <span class="meta"><b>4.5★</b> (15,333 reviews) · #1 Best Seller in Moisture Meters · In Stock</span>
+    <span class="buyrow">
+      <span class="price">$39.98</span>
+      <span class="cta">View on Amazon <span class="arr" aria-hidden="true">→</span></span>
+    </span>
   </a>
-  <a class="card" href="https://www.amazon.com/dp/B0B9GVXLKB?tag=darulab-20" target="_blank" rel="noopener sponsored">
-    <span class="thumb" aria-hidden="true">🔦</span>
-    <span class="body">
-      <span class="title">Blukar LED Headlamp · Rechargeable <span class="chip">AD</span></span>
-      <span class="sub">3 lights, 5 modes, zoomable, IPX6 — both hands free under the sink</span>
-      <span class="price">$23.99 · 4.6★ (10,660 reviews) · Amazon's Choice</span>
+  <a class="card" href="https://www.amazon.com/dp/B0B9GVXLKB?tag=darulab-20" target="_blank" rel="sponsored noopener noreferrer" aria-label="Blukar LED Headlamp · Rechargeable — View on Amazon (affiliate link)">
+    <span class="topline"><span class="cardno">#2</span><span class="chip">AD</span></span>
+    <span class="main">
+      <span class="thumb" aria-hidden="true">🔦</span>
+      <span class="info">
+        <span class="title">Blukar LED Headlamp · Rechargeable</span>
+        <span class="sub">3 lights, 5 modes, zoomable, IPX6 — both hands free under the sink</span>
+      </span>
     </span>
-    <span class="go" aria-hidden="true">›</span>
-    <span class="sr">Opens on Amazon (affiliate link)</span>
+    <span class="meta"><b>4.6★</b> (10,706 reviews) · Amazon&#x27;s Choice</span>
+    <span class="buyrow">
+      <span class="price">$23.99</span>
+      <span class="cta">View on Amazon <span class="arr" aria-hidden="true">→</span></span>
+    </span>
   </a>
-  <a class="card" href="https://www.amazon.com/dp/B08KFMHQCP?tag=darulab-20" target="_blank" rel="noopener sponsored">
-    <span class="thumb" aria-hidden="true">🪛</span>
-    <span class="body">
-      <span class="title">Klein Tools 32305 15-in-1 <span class="chip">AD</span></span>
-      <span class="sub">Ratcheting driver, 14 double-ended bits stored in the handle — the one in my belt</span>
-      <span class="price">11 options from $29.24 · 4.7★ (9,001 reviews)</span>
+  <a class="card" href="https://www.amazon.com/dp/B08KFMHQCP?tag=darulab-20" target="_blank" rel="sponsored noopener noreferrer" aria-label="Klein Tools 32305 15-in-1 — View on Amazon (affiliate link)">
+    <span class="topline"><span class="cardno">#3</span><span class="chip">AD</span></span>
+    <span class="main">
+      <span class="thumb" aria-hidden="true">🪛</span>
+      <span class="info">
+        <span class="title">Klein Tools 32305 15-in-1</span>
+        <span class="sub">Ratcheting driver, 14 double-ended bits stored in the handle — the one in my belt</span>
+      </span>
     </span>
-    <span class="go" aria-hidden="true">›</span>
-    <span class="sr">Opens on Amazon (affiliate link)</span>
+    <span class="meta"><b>4.7★</b> (9,004 reviews)</span>
+    <span class="buyrow">
+      <span class="price"><span class="from">11 options from</span>$29.24</span>
+      <span class="cta">View on Amazon <span class="arr" aria-hidden="true">→</span></span>
+    </span>
   </a>
-  <a class="card" href="https://www.amazon.com/dp/B0BZQTSBWZ?tag=darulab-20" target="_blank" rel="noopener sponsored">
-    <span class="thumb" aria-hidden="true">🪒</span>
-    <span class="body">
-      <span class="title">Philips Norelco OneBlade 360 <span class="chip">AD</span></span>
-      <span class="sub">Hybrid face trimmer and shaver, 5 length combs — 3-day beard by day, lined up by night</span>
-      <span class="price">$29.96 · 4.4★ (14,944 reviews) · #1 in Men's Foil Shavers · 70K+ bought</span>
+  <a class="card" href="https://www.amazon.com/dp/B0BZQTSBWZ?tag=darulab-20" target="_blank" rel="sponsored noopener noreferrer" aria-label="Philips Norelco OneBlade 360 — View on Amazon (affiliate link)">
+    <span class="topline"><span class="cardno">#4</span><span class="chip">AD</span></span>
+    <span class="main">
+      <span class="thumb" aria-hidden="true">🪒</span>
+      <span class="info">
+        <span class="title">Philips Norelco OneBlade 360</span>
+        <span class="sub">Hybrid face trimmer and shaver, 5 length combs — 3-day beard by day, lined up by night</span>
+      </span>
     </span>
-    <span class="go" aria-hidden="true">›</span>
-    <span class="sr">Opens on Amazon (affiliate link)</span>
+    <span class="meta"><b>4.4★</b> (14,953 reviews) · #1 in Men&#x27;s Foil Shavers · 70K+ bought</span>
+    <span class="buyrow">
+      <span class="price">$29.96</span>
+      <span class="cta">View on Amazon <span class="arr" aria-hidden="true">→</span></span>
+    </span>
   </a>
 
   <a class="ig" href="https://www.instagram.com/cole.fixit/" target="_blank" rel="noopener">
@@ -131,7 +181,7 @@
 
   <p class="disclosure">
     <strong>As an Amazon Associate I earn from qualifying purchases.</strong><br>
-    Every link above is an affiliate link. Prices were checked on Dec 19–20, 2026 and can change on Amazon at any time.
+    Every link above is an affiliate link. Prices were checked on Dec 22, 2026 and can change on Amazon at any time.
   </p>
 
   <footer>

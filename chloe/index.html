@@ -19,7 +19,11 @@
 <style>
   :root{
     --ink:#141414; --ink-soft:#5d5751; --cream:#F6F6F7; --card:#FFFFFF;
-    --line:#E4E4E7; --accent:#3F4A5A; --shadow:0 1px 2px rgba(20,20,20,.04), 0 8px 24px rgba(20,20,20,.06);
+    --line:#E4E4E7; --accent:#3F4A5A; --accent-strong:#3F4A5A;
+    --accent-soft:#ECEFF3; --disc-bg:#EEF0F4;
+    --thumb-a:#FBFBFD; --thumb-b:#ECEEF2; --muted:#8b8377;
+    --cta:#FF9900; --cta-hover:#F5A000; --cta-ink:#141414;
+    --shadow:0 1px 2px rgba(20,20,20,.05), 0 8px 22px rgba(20,20,20,.07);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
@@ -28,43 +32,66 @@
     color:var(--ink); background:var(--cream); min-height:100vh;
     -webkit-font-smoothing:antialiased; line-height:1.45;
   }
-  .wrap{max-width:520px;margin:0 auto;padding:28px 20px calc(40px + env(safe-area-inset-bottom))}
-  header{text-align:center;padding:8px 0 22px}
-  .avatar{width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:50% 20%;
-    border:3px solid #fff;box-shadow:0 6px 18px rgba(20,20,20,.13);display:block;margin:0 auto 14px;background:#E9E2D9}
-  h1{font-size:26px;line-height:1.15;margin:0 0 4px;letter-spacing:-.4px;font-weight:750}
-  .handle{margin:0 0 12px;font-size:14px;color:var(--ink-soft);font-weight:600;letter-spacing:.2px}
-  .bio{margin:0 auto;max-width:350px;font-size:14.5px;color:var(--ink-soft);line-height:1.5}
+  .wrap{max-width:520px;margin:0 auto;padding:12px 16px calc(36px + env(safe-area-inset-bottom))}
+  header{display:flex;align-items:center;gap:12px;padding:2px 0 10px}
+  .avatar{width:52px;height:52px;flex:0 0 52px;border-radius:50%;object-fit:cover;object-position:50% 20%;
+    border:2.5px solid #fff;box-shadow:0 4px 12px rgba(20,20,20,.14);display:block;background:#E9E2D9}
+  .id{min-width:0}
+  h1{font-size:20px;line-height:1.15;margin:0 0 2px;letter-spacing:-.3px;font-weight:750}
+  h1 .handle{font-size:12.5px;font-weight:600;color:var(--ink-soft);letter-spacing:.1px;margin-left:4px;vertical-align:1px}
+  .bio{margin:0;font-size:13px;color:var(--ink-soft);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .bio b{color:var(--ink);font-weight:650}
-  .label{display:flex;align-items:center;gap:10px;margin:26px 2px 12px;
-    font-size:11.5px;font-weight:750;letter-spacing:1.3px;text-transform:uppercase;color:#8b8377}
+  .notice{margin:0 0 12px;padding:8px 8px;border-radius:11px;background:#fff;border:1px solid var(--line);
+    font-size:11.5px;line-height:1.35;color:#4d4740;text-align:center;font-weight:600;letter-spacing:-.05px;
+    box-shadow:0 1px 2px rgba(20,20,20,.03)}
+  .label{display:flex;align-items:center;gap:10px;margin:14px 2px 8px;
+    font-size:11px;font-weight:750;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted)}
   .label::after{content:"";flex:1;height:1px;background:var(--line)}
-  .card{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);
-    border-radius:18px;padding:14px;margin-bottom:11px;text-decoration:none;color:inherit;
-    box-shadow:var(--shadow);position:relative}
+  .label.second{margin-top:18px}
+  .card{display:flex;flex-direction:column;gap:7px;background:var(--card);border:1px solid var(--line);
+    border-radius:18px;padding:11px 14px 13px;margin-bottom:10px;text-decoration:none;color:inherit;
+    box-shadow:var(--shadow);position:relative;transition:transform .12s ease,border-color .12s ease}
   .card:active{transform:scale(.985)}
   @media (hover:hover){
-    .card:hover{transform:translateY(-2px);border-color:#DCD1C3}
-    .card:hover .go{background:var(--ink);color:#fff}
+    .card:hover{transform:translateY(-2px);border-color:var(--accent)}
+    .card:hover .cta{background:var(--cta-hover)}
   }
-  .thumb{flex:0 0 58px;width:58px;height:58px;border-radius:14px;display:grid;place-items:center;
-    background:linear-gradient(150deg,#FBF9F5,#EFEBE3);border:1px solid var(--line);font-size:26px;line-height:1}
-  .body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-  .title{font-size:15px;font-weight:680;letter-spacing:-.1px;line-height:1.25}
-  .sub{font-size:12.6px;color:var(--ink-soft);line-height:1.35}
-  .price{font-size:12.8px;font-weight:750;color:var(--accent);letter-spacing:.1px}
-  .chip{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.6px;vertical-align:2px;
-    padding:1px 5px;border-radius:5px;background:#EFEAE2;color:#7a736a;margin-left:4px}
-  .go{flex:0 0 26px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
-    background:#F2EEE8;color:#8b8377;font-size:15px;font-weight:700}
-  .disclosure{margin:24px 0 0;padding:14px 16px;border-radius:14px;background:#F2ECE4;
-    border:1px solid var(--line);font-size:11.8px;line-height:1.55;color:#6b645b;text-align:center}
-  .disclosure strong{color:#4a443d;font-weight:700}
-  .ig{display:flex;align-items:center;justify-content:center;gap:9px;margin:22px 0 0;padding:13px;
+  .card.feat{border:2px solid var(--accent);padding:11px 13px 12px;
+    box-shadow:0 2px 4px rgba(20,20,20,.05), 0 12px 28px rgba(20,20,20,.11)}
+  .topline{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:20px}
+  .badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;
+    background:var(--accent-strong);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.7px;
+    text-transform:uppercase;line-height:1.35}
+  .cardno{font-size:10.5px;font-weight:800;letter-spacing:.8px;color:var(--muted);text-transform:uppercase}
+  .chip{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.5px;padding:2px 6px;
+    border-radius:6px;background:var(--accent-soft);color:var(--accent-strong);line-height:1.3}
+  .main{display:flex;align-items:flex-start;gap:12px;min-width:0}
+  .thumb{flex:0 0 48px;width:48px;height:48px;border-radius:13px;display:grid;place-items:center;
+    background:linear-gradient(150deg,var(--thumb-a),var(--thumb-b));border:1px solid var(--line);font-size:23px;line-height:1}
+  .feat .thumb{flex-basis:52px;width:52px;height:52px;font-size:25px;border-radius:14px}
+  .info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .title{font-size:15.5px;font-weight:700;letter-spacing:-.15px;line-height:1.25;color:var(--ink)}
+  .sub{font-size:12.5px;color:var(--ink-soft);line-height:1.38;display:block}
+  .meta{display:block;font-size:12.5px;color:var(--ink-soft);line-height:1.4}
+  .meta b{color:var(--ink);font-weight:750}
+  .buyrow{display:flex;align-items:center;gap:10px;margin-top:1px}
+  .price{flex:0 0 auto;font-size:22px;font-weight:800;letter-spacing:-.4px;line-height:1.05;color:var(--ink);
+    white-space:nowrap;font-variant-numeric:tabular-nums}
+  .price .from{display:block;font-size:10.5px;font-weight:750;letter-spacing:.4px;text-transform:uppercase;
+    color:var(--ink-soft);line-height:1.25;margin-bottom:2px;white-space:nowrap}
+  .cta{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;
+    padding:10px 12px;border-radius:12px;background:var(--cta);color:var(--cta-ink);font-size:15px;
+    font-weight:800;letter-spacing:.1px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 10px rgba(255,153,0,.28);
+    text-align:center;white-space:nowrap}
+  .cta .arr{font-size:16px;line-height:1;transform:translateY(-.5px)}
+  .ig{display:flex;align-items:center;justify-content:center;gap:9px;margin:16px 0 0;padding:13px;min-height:46px;
     background:var(--ink);color:#fff;border-radius:15px;text-decoration:none;font-size:14px;font-weight:650;
     box-shadow:0 8px 20px rgba(20,20,20,.18)}
-  footer{margin-top:18px;text-align:center;font-size:11.5px;color:#9a9288;line-height:1.6}
-  footer a{color:#8b8377;text-decoration:none;border-bottom:1px solid #DCD4C9}
+  .disclosure{margin:18px 0 0;padding:13px 16px;border-radius:14px;background:var(--disc-bg);
+    border:1px solid var(--line);font-size:11.8px;line-height:1.55;color:#6b645b;text-align:center}
+  .disclosure strong{color:#4a443d;font-weight:700}
+  footer{margin-top:16px;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.6}
+  footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
@@ -72,42 +99,60 @@
 <main class="wrap">
 
   <header>
-    <img class="avatar" src="avatar.jpg" width="92" height="92" alt="Chloe">
-    <h1>Chloe</h1>
-    <p class="handle">@chloe.deskfinds</p>
-    <p class="bio"><b>Product designer</b> · Brooklyn, NY<br>I measure it so you don't have to.<br>Three things that earned their spot on my desk.</p>
+    <img class="avatar" src="avatar.jpg" width="52" height="52" alt="Chloe">
+    <div class="id">
+      <h1>Chloe <span class="handle">@chloe.deskfinds</span></h1>
+      <p class="bio"><b>Product designer</b> · Brooklyn, NY</p>
+    </div>
   </header>
 
+  <p class="notice">As an Amazon Associate I earn from qualifying purchases.</p>
+
   <div class="label">On my desk</div>
-  <a class="card" href="https://www.amazon.com/dp/B09L62NFJ2?tag=darulab-20" target="_blank" rel="noopener sponsored">
-    <span class="thumb" aria-hidden="true">🔌</span>
-    <span class="body">
-      <span class="title">REFLYING Under-Desk Cable Tray <span class="chip">AD</span></span>
-      <span class="sub">Steel, no drilling — clamps on, holds the whole power strip</span>
-      <span class="price">$16.99 · 4.7★ (5,497 reviews) · Amazon's Choice</span>
+  <a class="card feat" href="https://www.amazon.com/dp/B09L62NFJ2?tag=darulab-20" target="_blank" rel="sponsored noopener noreferrer" aria-label="REFLYING Under-Desk Cable Tray — View on Amazon (affiliate link)">
+    <span class="topline"><span class="badge"><span aria-hidden="true">✨</span> Latest Reel · #1</span><span class="chip">AD</span></span>
+    <span class="main">
+      <span class="thumb" aria-hidden="true">🔌</span>
+      <span class="info">
+        <span class="title">REFLYING Under-Desk Cable Tray</span>
+        <span class="sub">Steel, no drilling — clamps on, holds the whole power strip</span>
+      </span>
     </span>
-    <span class="go" aria-hidden="true">›</span>
-    <span class="sr">Opens on Amazon (affiliate link)</span>
+    <span class="meta"><b>4.7★</b> (5,508 reviews) · Amazon&#x27;s Choice</span>
+    <span class="buyrow">
+      <span class="price">$16.99</span>
+      <span class="cta">View on Amazon <span class="arr" aria-hidden="true">→</span></span>
+    </span>
   </a>
-  <a class="card" href="https://www.amazon.com/dp/B08DKQ3JG1?tag=darulab-20" target="_blank" rel="noopener sponsored">
-    <span class="thumb" aria-hidden="true">💡</span>
-    <span class="body">
-      <span class="title">Quntis Monitor Light Bar <span class="chip">AD</span></span>
-      <span class="sub">Clips to the screen — no glare, no lamp on the desk, auto-dimming</span>
-      <span class="price">$39.95 · 4.6★ (14,055 reviews) · Amazon's Choice</span>
+  <a class="card" href="https://www.amazon.com/dp/B08DKQ3JG1?tag=darulab-20" target="_blank" rel="sponsored noopener noreferrer" aria-label="Quntis Monitor Light Bar — View on Amazon (affiliate link)">
+    <span class="topline"><span class="cardno">#2</span><span class="chip">AD</span></span>
+    <span class="main">
+      <span class="thumb" aria-hidden="true">💡</span>
+      <span class="info">
+        <span class="title">Quntis Monitor Light Bar</span>
+        <span class="sub">Clips to the screen — no glare, no lamp on the desk, auto-dimming</span>
+      </span>
     </span>
-    <span class="go" aria-hidden="true">›</span>
-    <span class="sr">Opens on Amazon (affiliate link)</span>
+    <span class="meta"><b>4.6★</b> (14,075 reviews) · Amazon&#x27;s Choice</span>
+    <span class="buyrow">
+      <span class="price">$39.95</span>
+      <span class="cta">View on Amazon <span class="arr" aria-hidden="true">→</span></span>
+    </span>
   </a>
-  <a class="card" href="https://www.amazon.com/dp/B0C22V8WSF?tag=darulab-20" target="_blank" rel="noopener sponsored">
-    <span class="thumb" aria-hidden="true">📱</span>
-    <span class="body">
-      <span class="title">UGREEN MagSafe Phone Stand <span class="chip">AD</span></span>
-      <span class="sub">Aluminum, graphite grey — stand only, it does not charge</span>
-      <span class="price">$22.99 · 4.7★ (4,248 reviews) · Amazon's Choice</span>
+  <a class="card" href="https://www.amazon.com/dp/B0C22V8WSF?tag=darulab-20" target="_blank" rel="sponsored noopener noreferrer" aria-label="UGREEN MagSafe Phone Stand — View on Amazon (affiliate link)">
+    <span class="topline"><span class="cardno">#3</span><span class="chip">AD</span></span>
+    <span class="main">
+      <span class="thumb" aria-hidden="true">📱</span>
+      <span class="info">
+        <span class="title">UGREEN MagSafe Phone Stand</span>
+        <span class="sub">Aluminum, graphite grey — stand only, it does not charge</span>
+      </span>
     </span>
-    <span class="go" aria-hidden="true">›</span>
-    <span class="sr">Opens on Amazon (affiliate link)</span>
+    <span class="meta"><b>4.7★</b> (4,265 reviews) · Amazon&#x27;s Choice</span>
+    <span class="buyrow">
+      <span class="price">$22.99</span>
+      <span class="cta">View on Amazon <span class="arr" aria-hidden="true">→</span></span>
+    </span>
   </a>
 
   <a class="ig" href="https://www.instagram.com/chloe.deskfinds/" target="_blank" rel="noopener">
@@ -121,7 +166,7 @@
 
   <p class="disclosure">
     <strong>As an Amazon Associate I earn from qualifying purchases.</strong><br>
-    Every link above is an affiliate link. Prices were checked on Dec 17, 2026 and can change on Amazon at any time.
+    Every link above is an affiliate link. Prices were checked on Dec 22, 2026 and can change on Amazon at any time.
   </p>
 
   <footer>
